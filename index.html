@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Rewards – Watch & Earn</title>
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#F59E0B', // Gold
+            background: '#111',
+            text: '#fff',
+          },
+          animation: {
+            'pop': 'pop 0.4s ease-out',
+            'slide-up': 'slideUp 0.4s ease-out',
+          },
+          keyframes: {
+            pop: {
+              '0%': { transform: 'scale(0.8)', opacity: '0' },
+              '70%': { transform: 'scale(1.05)' },
+              '100%': { transform: 'scale(1)', opacity: '1' }
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(100%)' },
+              '100%': { transform: 'translateY(0)' }
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .ad-preview {
+      height: 160px;
+      background: #1a1a1a url('https://picsum.photos/300/160?random=1') center/cover no-repeat;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .countdown {
+      font-size: 2.2rem;
+      color: #F59E0B;
+      font-weight: bold;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.9);
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+    .ad-slot-728 {
+      height: 90px;
+      background: #1a1a1a;
+      border: 1px dashed #333;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #888;
+    }
+    .ad-slot-300 {
+      height: 250px;
+      background: #1a1a1a;
+      border: 1px dashed #333;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #888;
+      margin: 10px auto;
+    }
+    .code-box {
+      font-family: monospace;
+      letter-spacing: 1px;
+      background: #1a2e4d;
+      border: 1px solid #3b82f6;
+      color: #60a5fa;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      text-align: center;
+      word-spacing: 2px;
+    }
+  </style>
+</head>
+<body class="dark text-white min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="text-center py-3 px-4">
+    <h1 class="text-xl font-bold text-primary">🎁 TikTok Rewards</h1>
+    <p class="text-sm text-gray-400">Watch 20 ads to earn 1K Views + 500 Likes</p>
+    
+    <!-- 728x90 Ad Slot -->
+    <div class="ad-slot-728 mt-3 mx-auto max-w-4xl">
+      <script type="text/javascript">
+	atOptions = {
+		'key' : '92c99f988cc3248604a8ef6a03203bca',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//valleyarmiessunflower.com/92c99f988cc3248604a8ef6a03203bca/invoke.js"></script>
+    </div>
+  </header>
+
+  <main class="flex-1 px-4 py-6 flex flex-col items-center">
+
+    <!-- Progress -->
+    <div class="text-center mb-6">
+      <div class="text-2xl font-bold text-primary" id="progress">20</div>
+      <p class="text-sm">ads remaining</p>
+    </div>
+
+    <!-- Ad Preview -->
+    <div class="w-full max-w-xs mb-6">
+      <h2 class="text-sm font-semibold text-gray-300 mb-2">Watch Ad Now</h2>
+      <div class="ad-preview rounded-xl overflow-hidden shadow-lg relative" id="adPreview">
+        <div class="overlay" id="overlay">
+          <span class="text-lg">▶️ Watch Ad</span>
+          <p class="text-xs mt-1 opacity-80">20 seconds | Reward: +1</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp Channel -->
+    <div class="w-full max-w-xs bg-gray-900 p-4 rounded-xl mb-6 text-center">
+      <h3 class="font-semibold text-sm mb-2">🔔 Follow Our Channel</h3>
+      <p class="text-xs text-gray-400 mb-3">Get more rewards & updates</p>
+      <a 
+        href="https://whatsapp.com/channel/0029VbBMcgRGU3BCtQExnw29" 
+        target="_blank" 
+        class="inline-block bg-green-600 hover:bg-green-700 text-white text-sm px-5 py-2 rounded-full animate-pulse-slow"
+      >
+        Follow Now
+      </a>
+    </div>
+
+    <!-- Exchange Button -->
+    <button 
+      id="exchangeBtn" 
+      class="bg-primary text-black font-semibold px-8 py-3 rounded-full w-full max-w-xs disabled:opacity-50 disabled:cursor-not-allowed"
+      disabled
+    >
+      Exchange Reward
+    </button>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 px-4">
+    <!-- 300x250 Ad Slot -->
+    <div class="ad-slot-300 w-full max-w-xs mx-auto mb-4">
+      <script type="text/javascript">
+	atOptions = {
+		'key' : 'c4b765c2f3991b21cae14b7dbf52045e',
+		'format' : 'iframe',
+		'height' : 250,
+		'width' : 300,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//valleyarmiessunflower.com/c4b765c2f3991b21cae14b7dbf52045e/invoke.js"></script>
+    </div>
+    <p class="text-xs text-gray-500">© 2025 TikTok Rewards</p>
+  </footer>
+
+  <!-- Exchange Modal (Verification Page) -->
+  <div id="exchangeModal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+    <div class="bg-gray-900 p-5 rounded-2xl max-w-xs w-11/12 animate-pop">
+      <h2 class="text-lg font-bold mb-3 text-primary">✅ Verification Complete</h2>
+      <p class="text-sm mb-4 text-green-400">You've earned your reward!</p>
+
+      <!-- Reward Details -->
+      <div class="bg-gray-800 p-3 rounded-lg mb-4 text-xs">
+        <strong>Reward:</strong> 1K Views + 500 Likes<br>
+        <strong>Status:</strong> ✅ Verified (20 Ads Completed)
+      </div>
+
+      <!-- Unique Code -->
+      <p class="text-sm mb-2">🔐 <strong>Your Unique Code:</strong></p>
+      <div class="code-box mb-4" id="uniqueCode">Loading...</div>
+
+      <!-- Screenshot Note -->
+      <p class="text-xs text-yellow-400 mb-4 text-center font-medium">
+        📸 <strong>Take a screenshot</strong> of this page before proceeding.
+      </p>
+
+      <!-- Submit Button -->
+      <button 
+        id="submitOrderBtn" 
+        class="w-full bg-primary text-black font-semibold py-2 rounded-lg hover:scale-105 active:scale-95 transition"
+      >
+        Submit Order
+      </button>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+    <div class="bg-gray-900 p-5 rounded-2xl max-w-xs w-11/12 animate-pop text-center">
+      <svg class="w-12 h-12 mx-auto text-green-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <h2 class="text-lg font-bold mb-2 text-primary">✅ Order Sent!</h2>
+      <p class="text-sm text-gray-300">Check WhatsApp for confirmation.</p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">✅ Ad completed! 19 remaining.</div>
+
+  <script>
+    // Config
+    const YOUR_AD_LINK = "https://valleyarmiessunflower.com/mdfnmajyp?key=4ad78f5ba565add611f30c75e85d0d33"; // 👈 Replace with your ad link
+    const ADMIN_PHONE = "923000000000"; // 👈 Replace with your WhatsApp number
+    const TOTAL_ADS = 20;
+
+    // DOM Elements
+    const overlay = document.getElementById('overlay');
+    const adPreview = document.getElementById('adPreview');
+    const progressEl = document.getElementById('progress');
+    const exchangeBtn = document.getElementById('exchangeBtn');
+    const exchangeModal = document.getElementById('exchangeModal');
+    const successModal = document.getElementById('successModal');
+    const submitOrderBtn = document.getElementById('submitOrderBtn');
+    const uniqueCodeEl = document.getElementById('uniqueCode');
+    const toast = document.getElementById('toast');
+
+    let remaining = TOTAL_ADS;
+    let isWatching = false;
+    let countdownInterval = null;
+    let generatedCode = '';
+    const AD_DURATION = 20;
+
+    // Load progress
+    function loadProgress() {
+      const saved = localStorage.getItem('tiktok_rewards_progress');
+      if (saved) {
+        remaining = parseInt(saved, 10);
+        if (remaining < 0) remaining = 0;
+        updateProgress();
+      }
+    }
+
+    // Save progress
+    function saveProgress() {
+      localStorage.setItem('tiktok_rewards_progress', remaining.toString());
+    }
+
+    // Update UI
+    function updateProgress() {
+      progressEl.textContent = remaining;
+      if (remaining <= 0) {
+        exchangeBtn.disabled = false;
+      }
+    }
+
+    // Reset overlay
+    function resetOverlay() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      overlay.innerHTML = `
+        <span class="text-lg">▶️ Watch Ad</span>
+        <p class="text-xs mt-1 opacity-80">20 seconds | Reward: +1</p>
+      `;
+      isWatching = false;
+    }
+
+    // Show toast
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Generate unique code
+    function generateCode() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+      let code = '';
+      for (let i = 0; i < 10; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    // Start ad
+    function startAd() {
+      if (isWatching) return;
+      isWatching = true;
+
+      window.open(YOUR_AD_LINK, '_blank');
+
+      overlay.innerHTML = `<div class="countdown" id="countdown">${AD_DURATION}</div>`;
+      let timeLeft = AD_DURATION;
+      const countdownEl = document.getElementById('countdown');
+
+      countdownInterval = setInterval(() => {
+        timeLeft--;
+        countdownEl.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(countdownInterval);
+          isWatching = false;
+          remaining = Math.max(0, remaining - 1);
+          saveProgress();
+          updateProgress();
+
+          showToast(remaining === 0 
+            ? "🎉 All done! Tap 'Exchange Reward'." 
+            : `✅ Ad completed! ${remaining} remaining.`);
+          
+          setTimeout(resetOverlay, 1000);
+        }
+      }, 1000);
+    }
+
+    // Click to watch
+    adPreview.addEventListener('click', () => {
+      if (isWatching) return;
+      startAd();
+    });
+
+    // Exchange Button
+    exchangeBtn.addEventListener('click', () => {
+      if (remaining > 0) {
+        alert("Please complete all 20 ads first.");
+        return;
+      }
+
+      // Generate code
+      generatedCode = generateCode();
+      uniqueCodeEl.textContent = generatedCode;
+
+      // Show modal
+      exchangeModal.classList.remove('hidden');
+    });
+
+    // Submit Order
+    submitOrderBtn.addEventListener('click', () => {
+      const message = encodeURIComponent(
+        `🎉 New TikTok Reward Order\n\n` +
+        `Reward: 1K Views + 500 Likes\n` +
+        `Status: ✅ Verified (20 Ads Completed)\n` +
+        `🔐 Unique Code: ${generatedCode}\n\n` +
+        `User will contact you with this code.`
+      );
+
+      const whatsappUrl = `https://wa.me/${ADMIN_PHONE}?text=${message}`;
+      window.open(whatsappUrl, '_blank');
+
+      // Close modals
+      exchangeModal.classList.add('hidden');
+      successModal.classList.remove('hidden');
+
+      setTimeout(() => {
+        successModal.classList.add('hidden');
+      }, 3000);
+
+      // Reset progress (optional)
+      remaining = TOTAL_ADS;
+      saveProgress();
+      updateProgress();
+      resetOverlay();
+    });
+
+    // Init
+    window.addEventListener('load', () => {
+      loadProgress();
+      updateProgress();
+      resetOverlay();
+    });
+  </script>
+</body>
+</html>
